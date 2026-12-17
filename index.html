@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CM-KAMAL Yojana | Demo Portal</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans Devanagari",Arial,sans-serif;background:#f2f4f8;color:#24334b}
+
+/* TOP BAR */
+.demo-bar{
+ background:#1c365b;color:white;padding:8px 4%;
+ display:flex;justify-content:space-between;
+ font-size:13px;align-items:center;
+}
+.demo-tag{color:#ffdf91;font-weight:bold}
+.font-tools button{
+ background:none;border:0;color:white;
+ margin-left:12px;cursor:pointer;font-weight:bold;
+}
+
+/* HEADER */
+.header{
+ background:#fffbed;min-height:205px;
+ display:grid;grid-template-columns:150px 1fr 150px;
+ align-items:center;text-align:center;
+ padding:15px 20px;border-bottom:4px solid #e77a19;
+}
+.person{
+ display:flex;align-items:center;flex-direction:column;
+ color:#293a52;font-size:12px;
+}
+.avatar{
+ width:105px;height:105px;border-radius:50%;
+ background:linear-gradient(145deg,#ffe5c5,#f5b77b);
+ display:grid;place-items:center;font-size:55px;
+ border:3px solid white;
+}
+.center-logo{display:flex;align-items:center;flex-direction:column}
+.seal{
+ width:105px;height:105px;border:4px double #b58b36;
+ border-radius:50%;display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+ color:#76551b;background:#fff7d9;
+ font-size:13px;font-weight:bold;
+ box-shadow:0 2px 8px #0002;
+}
+.seal strong{font-size:24px}
+.center-logo h1{color:#1d385e;font-size:22px;margin-top:8px}
+.center-logo h2{color:#cf5b0a;font-size:17px}
+
+/* NAVIGATION */
+nav{
+ background:#1c385f;display:flex;justify-content:center;
+ flex-wrap:wrap;border-bottom:2px solid #ddd;
+}
+nav a{
+ color:white;text-decoration:none;padding:15px 18px;
+ font-size:15px;font-weight:bold;
+ border-bottom:3px solid transparent;
+}
+nav a:hover{background:#304e77;border-bottom-color:#f6a62c}
+
+/* ORANGE HERO */
+.hero{
+ background:linear-gradient(120deg,#fa710d,#f58a17);
+ min-height:540px;text-align:center;
+ padding:38px 5% 55px;color:white;
+ position:relative;overflow:hidden;
+}
+.quote{
+ max-width:950px;margin:0 auto;
+ background:#fffdf6;color:#33231c;
+ border-radius:30px;padding:30px 35px;
+ position:relative;box-shadow:0 5px 15px #0001;
+}
+.quote:before{
+ content:"“";position:absolute;top:-34px;
+ left:47%;font-size:70px;color:#ffd1a8;
+}
+.quote p{font-size:17px;font-weight:bold;line-height:1.65}
+.quote:after{
+ content:"”";position:absolute;bottom:-55px;
+ left:47%;font-size:70px;color:#ffd1a8;
+}
+.quote-author{
+ margin:30px auto 20px;font-size:22px;font-weight:bold;
+}
+
+/* ANIMATED POPUP CARDS */
+.hero-art{
+ display:flex;justify-content:center;align-items:center;
+ gap:20px;flex-wrap:wrap;margin:35px auto;
+ max-width:1100px;
+}
+.art-circle{
+ width:155px;height:155px;border-radius:18px;
+ background:linear-gradient(145deg,#fff,#fff0d8);
+ color:#713b14;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ border:2px solid #fff;
+ box-shadow:0 8px 22px #74300b55;
+ animation:floatCard 3s ease-in-out infinite;
+ transition:.3s;
+}
+.art-circle:nth-child(2){animation-delay:.4s}
+.art-circle:nth-child(3){animation-delay:.8s}
+.art-circle:nth-child(4){animation-delay:1.2s}
+.art-circle:nth-child(5){animation-delay:1.6s}
+.art-circle:hover{
+ transform:translateY(-12px) scale(1.06);
+ box-shadow:0 12px 30px #63240077;
+}
+.art-circle strong{font-size:42px;margin-bottom:8px}
+.art-circle span{font-size:14px;font-weight:bold}
+
+@keyframes floatCard{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-10px)}
+}
+.hero-bottom{
+ background:#fff5df;color:#713b14;
+ padding:12px;margin:25px auto 0;
+ max-width:750px;border-radius:8px;font-weight:bold;
+}
+
+/* LOWER HOME */
+.section{max-width:1140px;margin:55px auto;padding:0 20px}
+.intro-card{
+ background:linear-gradient(110deg,#fff,#fff9e8);
+ border:1px solid #d7dce4;border-radius:6px;
+ padding:40px 48px;box-shadow:0 4px 12px #0000000b;
+}
+.intro-card h2{color:#1d385e;font-size:34px;margin-bottom:12px}
+.intro-card p{font-size:17px;line-height:1.8}
+.action-buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}
+.btn{
+ display:inline-block;text-decoration:none;border-radius:7px;
+ padding:11px 17px;font-size:17px;cursor:pointer;
+}
+.orange{background:#c85c0c;color:white}
+.blue{background:#1d385e;color:white;border:1px solid #0877bb}
+.white{background:#fff;color:#637080;border:1px solid #87909b}
+.btn:hover{filter:brightness(.92)}
+
+/* INFORMATION CARDS */
+.section-title{text-align:center;color:#1d385e;font-size:27px;margin-bottom:25px}
+.info-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.info-card{
+ background:white;padding:25px;border-radius:7px;
+ border:1px solid #e0e4e9;box-shadow:0 3px 12px #0000000a;
+ text-align:center;
+}
+.info-card .symbol{font-size:35px;margin-bottom:10px}
+.info-card h3{color:#1d385e;margin-bottom:10px}
+.info-card p{color:#5b6674;line-height:1.7;font-size:14px}
+
+/* FORM */
+.form-box{
+ background:white;padding:28px;max-width:700px;
+ margin:auto;border:1px solid #dce1e9;border-radius:8px;
+}
+.form-box label{display:block;margin:14px 0 7px;font-weight:bold}
+.form-box input,.form-box select{
+ width:100%;padding:12px;border:1px solid #cbd3df;
+ border-radius:5px;font-size:15px;
+}
+.form-box button{
+ background:#1d385e;color:white;padding:13px;
+ width:100%;border:0;border-radius:5px;
+ margin-top:20px;font-size:16px;cursor:pointer;
+}
+.status-box{
+ background:#fff;padding:30px;border-radius:8px;
+ text-align:center;border:1px solid #ddd;
+}
+.disclaimer{
+ background:#fff3d8;color:#80520c;padding:15px;
+ border-radius:5px;margin-top:20px;
+ font-size:13px;line-height:1.7;
+}
+
+/* FOOTER */
+footer{
+ background:#1c385f;color:#dbe6f6;
+ border-top:4px solid #e77a19;padding:22px 5%;
+ display:flex;justify-content:space-between;
+ gap:15px;flex-wrap:wrap;font-size:14px;
+}
+
+/* MOBILE */
+@media(max-width:700px){
+ .header{grid-template-columns:1fr;gap:15px}
+ .person{display:none}
+ .center-logo h1{font-size:19px}
+ nav a{padding:12px 9px;font-size:12px}
+ .quote{padding:25px 17px}
+ .quote p{font-size:14px}
+ .hero{padding:35px 15px}
+ .art-circle{width:125px;height:125px}
+ .art-circle strong{font-size:35px}
+ .art-circle span{font-size:12px}
+ .intro-card{padding:25px 18px}
+ .intro-card h2{font-size:25px}
+ .intro-card p{font-size:15px}
+ .info-grid{grid-template-columns:1fr}
+ footer{justify-content:center;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<div class="demo-bar">
+ <span>CM-KAMAL DEMO PORTAL | नमूना वेबसाइट</span>
+ <span>
+  <span class="demo-tag">DEMO</span>
+  <span class="font-tools">
+   <button onclick="changeFont(-1)">A-</button>
+   <button onclick="changeFont(0)">A</button>
+   <button onclick="changeFont(1)">A+</button>
+  </span>
+ </span>
+</div>
+
+<header class="header">
+
+ <div class="person">
+  <div class="avatar">👩🏻</div>
+  <p>नारी शक्ति</p>
+  <p>डेमो चित्र</p>
+ </div>
+
+ <div class="center-logo">
+  <div class="seal">
+   <span>CM KAMAL</span>
+   <strong>कमल</strong>
+   <span>योजना</span>
+   <span>DEMO</span>
+  </div>
+  <h1>मुख्यमंत्री कमल आत्मनिर्भर महिला लाभ योजना (CM-KAMAL)</h1>
+  <h2>सीएम कमल योजना — स्वावलंबन एवं उद्यमशीलता</h2>
+ </div>
+
+ <div class="person">
+  <div class="avatar">🌸</div>
+  <p>महिला सशक्तिकरण</p>
+  <p>डेमो पोर्टल</p>
+ </div>
+
+</header>
+
+<nav>
+ <a href="#home">मुख्य पृष्ठ</a>
+ <a href="#apply">स्वयं आवेदन करना है</a>
+ <a href="#help">किसी अन्य की सहायता से फॉर्म भरना है</a>
+ <a href="#status">आवेदन की स्थिति</a>
+</nav>
+
+<section class="hero" id="home">
+
+ <div class="quote">
+  <p>
+   नारी शक्ति समाज की प्रगति, समृद्धि और आत्मनिर्भरता का आधार है।
+   हमारा संकल्प है कि हर महिला अपने सपनों को साकार करे और
+   आत्मविश्वास के साथ आगे बढ़े। शिक्षा, कौशल और उद्यमशीलता
+   के माध्यम से महिलाओं को आगे बढ़ने के नए अवसर मिलें।
+   यह संदेश महिला सशक्तिकरण के महत्व को दर्शाता है।
+  </p>
+ </div>
+
+ <div class="quote-author">
+  — महिला सशक्तिकरण एवं आत्मनिर्भरता का संदेश
+ </div>
+
+ <div class="hero-art">
+
+  <div class="art-circle">
+   <strong>👩</strong>
+   <span>महिला सशक्तिकरण</span>
+  </div>
+
+  <div class="art-circle">
+   <strong>🌸</strong>
+   <span>महिला स्वावलंबन</span>
+  </div>
+
+  <div class="art-circle">
+   <strong>📚</strong>
+   <span>शिक्षा एवं कौशल</span>
+  </div>
+
+  <div class="art-circle">
+   <strong>💼</strong>
+   <span>रोजगार के अवसर</span>
+  </div>
+
+  <div class="art-circle">
+   <strong>⭐</strong>
+   <span>आत्मनिर्भरता</span>
+  </div>
+
+ </div>
+
+ <div class="hero-bottom">
+  यह एक काल्पनिक योजना का DEMO प्रदर्शन है।
+ </div>
+
+</section>
+
+<section class="section" id="about">
+
+ <div class="intro-card">
+  <h2>महिलाओं के स्वावलंबन की नई पहल</h2>
+  <p>
+   ऑनलाइन पंजीकरण प्रक्रिया के प्रदर्शन के लिए बनाया गया
+   CM-KAMAL Demo Portal। यहां आप आवेदन फॉर्म,
+   सहायता प्रक्रिया और स्थिति देखने वाले पेज का नमूना
+   देख सकते हैं।
+  </p>
+
+  <div class="action-buttons">
+   <a href="#apply" class="btn orange">स्वयं आवेदन करना है</a>
+   <a href="#help" class="btn blue">किसी अन्य की सहायता से फॉर्म भरना है</a>
+   <a href="#status" class="btn white">स्थिति देखें</a>
+  </div>
+ </div>
+
+</section>
+
+<section class="section">
+ <h2 class="section-title">योजना से संबंधित जानकारी</h2>
+
+ <div class="info-grid">
+
+  <div class="info-card">
+   <div class="symbol">👩</div>
+   <h3>महिला सशक्तिकरण</h3>
+   <p>महिलाओं के आत्मविश्वास और स्वावलंबन का संदेश।</p>
+  </div>
+
+  <div class="info-card">
+   <div class="symbol">📋</div>
+   <h3>आवेदन प्रक्रिया</h3>
+   <p>ऑनलाइन आवेदन प्रक्रिया का नमूना और जानकारी।</p>
+  </div>
+
+  <div class="info-card">
+   <div class="symbol">📊</div>
+   <h3>आवेदन स्थिति</h3>
+   <p>स्टेटस पेज का डेमो प्रदर्शन।</p>
+  </div>
+
+ </div>
+</section>
+
+<section class="section" id="apply">
+ <h2 class="section-title">स्वयं आवेदन करें – DEMO</h2>
+
+ <div class="form-box">
+  <form id="demoForm">
+
+   <label>आवेदक का नाम</label>
+   <input type="text" placeholder="डेमो नाम लिखें" required>
+
+   <label>जिला</label>
+   <select required>
+    <option value="">जिला चुनें</option>
+    <option>लखनऊ</option>
+    <option>कानपुर</option>
+    <option>मेरठ</option>
+    <option>आगरा</option>
+    <option>वाराणसी</option>
+    <option>अन्य</option>
+   </select>
+
+   <label>डेमो मोबाइल नंबर</label>
+   <input type="tel" pattern="[0-9]{10}" placeholder="केवल काल्पनिक नंबर" required>
+
+   <button type="submit">डेमो फॉर्म सबमिट करें</button>
+  </form>
+
+  <div class="disclaimer">
+   ⚠ यह केवल एक प्रदर्शन फॉर्म है। वास्तविक सरकारी आवेदन,
+   पंजीकरण या लाभ के लिए इसका उपयोग नहीं किया जा सकता।
+   वास्तविक व्यक्तिगत जानकारी दर्ज न करें।
+  </div>
+
+  <div id="message" style="text-align:center;margin-top:15px"></div>
+ </div>
+</section>
+
+<section class="section" id="help">
+ <h2 class="section-title">किसी अन्य की सहायता से फॉर्म भरना</h2>
+
+ <div class="intro-card">
+  <h2>सहायता प्रक्रिया – DEMO</h2>
+  <p>
+   इस सेक्शन में किसी दूसरे व्यक्ति की सहायता से
+   फॉर्म भरने की प्रक्रिया का नमूना दिखाया गया है।
+  </p>
+  <div class="action-buttons">
+   <a href="#apply" class="btn blue">डेमो फॉर्म देखें</a>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="status">
+ <h2 class="section-title">आवेदन की स्थिति</h2>
+
+ <div class="status-box">
+  <h3>Application Status – DEMO</h3>
+  <p style="margin-top:12px">
+   यहां केवल डेमो स्टेटस स्क्रीन दिखाई जाएगी।
+  </p>
+  <div class="disclaimer">
+   वास्तविक आवेदन संख्या या सरकारी रिकॉर्ड इस वेबसाइट से उपलब्ध नहीं हैं।
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div>© 2026 CM-KAMAL Demo Portal</div>
+ <div>केवल शैक्षणिक प्रदर्शन | Official Government Website नहीं</div>
+</footer>
+
+<script>
+let baseSize=16;
+
+function changeFont(value){
+ if(value===0)baseSize=16;
+ else baseSize=Math.max(13,Math.min(22,baseSize+value));
+ document.body.style.fontSize=baseSize+"px";
+}
+
+document.getElementById("demoForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ document.getElementById("message").innerHTML=
+ "<strong style='color:green'>Demo Form Submitted Successfully!</strong><br>यह वास्तविक आवेदन नहीं है।";
+ this.reset();
+});
+</script>
+
+</body>
+</html>
